@@ -31,9 +31,10 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
     }
+
     buildFeatures {
         compose = true
     }
@@ -55,4 +56,13 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    // Soporte para AppWidgets con Glance
+    implementation("androidx.glance:glance-appwidget:1.1.0")
+
+    // APIs de interoperabilidad con Material 3
+    implementation("androidx.glance:glance-material3:1.1.0")
+
+    // APIs de interoperabilidad con Material 2
+    implementation("androidx.glance:glance-material:1.1.0")
 }
