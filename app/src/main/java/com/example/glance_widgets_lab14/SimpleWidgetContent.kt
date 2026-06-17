@@ -12,11 +12,7 @@ import androidx.glance.action.actionStartActivity
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
-import androidx.glance.layout.Alignment
-import androidx.glance.layout.Column
-import androidx.glance.layout.Row
-import androidx.glance.layout.fillMaxSize
-import androidx.glance.layout.padding
+import androidx.glance.layout.*
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.text.FontWeight
@@ -37,37 +33,47 @@ class SimpleWidgetContent : GlanceAppWidget() {
             modifier = GlanceModifier
                 .fillMaxSize()
                 .background(GlanceTheme.colors.widgetBackground)
-                .padding(12.dp),
+                .padding(top = 20.dp, bottom = 20.dp, start = 32.dp, end = 32.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+
             Text(
                 text = "¿A dónde quieres dirigirte?",
                 style = TextStyle(
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                     color = GlanceTheme.colors.onSurface
-                ),
-                modifier = GlanceModifier.padding(bottom = 10.dp)
+                )
             )
 
-            Row(horizontalAlignment = Alignment.CenterHorizontally) {
+            Spacer(modifier = GlanceModifier.height(16.dp))
+
+            Column(
+                modifier = GlanceModifier.width(180.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 Button(
                     text = "🏠 Home",
                     onClick = actionStartActivity<MainActivity>(),
-                    modifier = GlanceModifier.padding(horizontal = 2.dp)
+                    modifier = GlanceModifier.fillMaxWidth()
                 )
+
+                Spacer(modifier = GlanceModifier.height(10.dp))
 
                 Button(
                     text = "💼 Work",
                     onClick = actionStartActivity<SecondActivity>(),
-                    modifier = GlanceModifier.padding(horizontal = 2.dp)
+                    modifier = GlanceModifier.fillMaxWidth()
                 )
+
+                Spacer(modifier = GlanceModifier.height(10.dp))
 
                 Button(
                     text = "👤 Profile",
                     onClick = actionStartActivity<ProfileActivity>(),
-                    modifier = GlanceModifier.padding(horizontal = 2.dp)
+                    modifier = GlanceModifier.fillMaxWidth()
                 )
             }
         }
