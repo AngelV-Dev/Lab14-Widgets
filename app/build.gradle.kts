@@ -53,6 +53,8 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
+    implementation("androidx.compose.material:material-icons-extended")
+
     // Soporte para AppWidgets con Glance
     implementation("androidx.glance:glance-appwidget:1.1.0")
 
